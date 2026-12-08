@@ -1,0 +1,30 @@
+# Dependencies and generated application output
+node_modules/
+.next/
+.next-dev/
+out/
+build/
+dist/
+coverage/
+.turbo/
+.vercel/
+*.tsbuildinfo
+
+# Repository and CI metadata
+.git/
+.github/
+
+# Never send local secrets or environment overrides to the Docker builder
+.env*
+
+# Logs and local OS/editor files
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+
+# Not needed in the production image
+README.md
