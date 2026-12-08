@@ -1,4 +1,5 @@
 name: Build and verify portfolio
+run-name: Master push: lint, build, and package portfolio
 
 on:
   push:
@@ -15,6 +16,21 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+
+      - name: Describe this push
+        env:
+          COMMIT_MESSAGE: ${{ github.event.head_commit.message }}
+          COMMIT_URL: ${{ github.event.head_commit.url }}
+        run: |
+          {
+            echo "## Master push: portfolio build"
+            echo
+            echo "**Commit:** [${GITHUB_SHA}](${COMMIT_URL})"
+            echo
+            echo "**Description:** ${COMMIT_MESSAGE}"
+            echo
+            echo "This workflow runs ESLint, builds the Next.js app, and builds the production Docker image."
+          } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
